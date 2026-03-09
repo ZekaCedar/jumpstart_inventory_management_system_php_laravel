@@ -78,6 +78,7 @@ Route::group(['prefix' => 'employee'], function () {
     Route::post('/add-to-cart', [CartController::class, 'AddToCart'])->name('cart#AddToCart');
     Route::get('decrease-quantity/{id}', [CartController::class, 'DecreaseQuantity'])->name('cart#DecreaseQuantity');
     Route::get('increase-quantity/{id}', [CartController::class, 'IncreaseQuantity'])->name('cart#IncreaseQuantity');
+    Route::get('increase-order-quantity/{id}', [CartController::class, 'IncreaseOrderQuantity'])->name('cart#IncreaseOrderQuantity');
     Route::get('/delete-cart-item/{id}', [CartController::class, 'DeleteCartItem'])->name('cart#DeleteCartItem');
     Route::get('/order/{id}', [OrderController::class, 'Order'])->name('order#Order');
     Route::post('/place-order', [OrderController::class, 'PlaceOrder'])->name('order#PlaceOrder');

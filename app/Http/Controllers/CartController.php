@@ -54,24 +54,48 @@ class CartController extends Controller
     {
         $cart = Cart::find($id);
         $updateQuantity = $cart['cart_item_quantity'];
+        $product_id = $cart['product_id'];
+        $stock = Stock::where('product_id', $product_id)->first();
+        $max_qty = $stock['stock_quantity'];
+        if ($updateQuantity >= 0 && $updateQuantity < $max_qty) {
+            $updateQuantity++;
+            $cart->cart_item_quantity = $updateQuantity;
+            $cart->update();
+            return back();
+        } else {
+            return back()->with('status', 'you have reached maximum item quantity');
+        }
+
+        // if ($updateQuantity >= 0 && (Auth::user()->role == 'employee')) {
+        //     $updateQuantity++;
+        //     $cart->cart_item_quantity = $updateQuantity;
+        //     $cart->update();
+        //     return back();
+        // } else {
+        //     $product_id = $cart['product_id'];
+        //     $stock = Stock::where('product_id', $product_id)->first();
+        //     $max_qty = $stock['stock_quantity'];
+        //     if ($updateQuantity >= 0 && $updateQuantity < $max_qty) {
+        //         $updateQuantity++;
+        //         $cart->cart_item_quantity = $updateQuantity;
+        //         $cart->update();
+        //         return back();
+        //     } else {
+        //         return back()->with('status', 'you have reached maximum item quantity');
+        //     }
+        // }
+    }
+
+    public function IncreaseOrderQuantity($id)
+    {
+        $cart = Cart::find($id);
+        $updateQuantity = $cart['cart_item_quantity'];
 
         if ($updateQuantity >= 0 && (Auth::user()->role == 'employee')) {
             $updateQuantity++;
             $cart->cart_item_quantity = $updateQuantity;
             $cart->update();
             return back();
-        } else {
-            $product_id = $cart['product_id'];
-            $stock = Stock::where('product_id', $product_id)->first();
-            $max_qty = $stock['stock_quantity'];
-            if ($updateQuantity >= 0 && $updateQuantity < $max_qty) {
-                $updateQuantity++;
-                $cart->cart_item_quantity = $updateQuantity;
-                $cart->update();
-                return back();
-            } else {
-                return back()->with('status', 'you have reached maximum item quantity');
-            }
         }
     }
 

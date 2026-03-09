@@ -25,8 +25,10 @@ $(function () {
         });
 
         if (!$form.data("cc-on-file")) {
+            // var StripeKey =
+            //     "pk_test_51LsLglLjHdZtO1de23HgkK1ck0JNQ3uwxIXfGJkOkRRKrDxXD4rtYUDBntY5C5nnF1P8ivCO1upGew42UB7oZ7yg00C43nhDVs";
             var StripeKey =
-                "pk_test_51LsLglLjHdZtO1de23HgkK1ck0JNQ3uwxIXfGJkOkRRKrDxXD4rtYUDBntY5C5nnF1P8ivCO1upGew42UB7oZ7yg00C43nhDVs";
+                "pk_test_51T8tkbQ2W168nPH5sjZUIYY79E1YBXgvJxuzp8TGcYVAvFATdH9QwT6mhKD2XGXlbG5DmaVjA6HCx7gP5uY7rnSV00Q4Om0xbE";
 
             e.preventDefault();
             Stripe.setPublishableKey(StripeKey);
