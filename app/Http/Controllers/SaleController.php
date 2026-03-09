@@ -71,7 +71,8 @@ class SaleController extends Controller
             // dd($stripetoken);
 
             // $STRIPE_SECRET = "sk_test_51LsLglLjHdZtO1depJWbxUvEdhO8EsK7S43lPnDqQvsZVVveRoQ3HLL0sOxhVq6npfeev2nBzVte86K8y1jSYpvl00AhchuqfT";
-            $STRIPE_SECRET = env('STRIPE_SECRET');
+            $STRIPE_SECRET = "sk_test_51T8tkbQ2W168nPH503QrsxKtCNLsGR5gXrttRVbiVxdxDHXwfpEKJAAPWAVQbWVjszW8Zcw6ZlYlcHV3eJxh0KAo00b29ZdAlc";
+            // $STRIPE_SECRET = env('STRIPE_SECRET');
             \Log::info('Stripe key: ' . substr($STRIPE_SECRET, 0, 12));
             Stripe::setApiKey($STRIPE_SECRET);
 
