@@ -235,7 +235,7 @@
                                     <input id=demoInput type="text" name="cart_item_quantity"
                                       class="form-control qty-input text-center" value="{{ $cart->cart_item_quantity }}"
                                       style="height:28px; padding:0;" readonly>
-                                    <form action="{{ route ('cart#IncreaseQuantity' , $cart->id) }}" method="GET">
+                                    <form action="{{ route ('cart#IncreaseOrderQuantity' , $cart->id) }}" method="GET">
                                       <button type="submit" class="input-group-text changeQtybtn"
                                         style="padding:1px 8px;">+</button>
                                     </form>

@@ -70,12 +70,13 @@ class SaleController extends Controller
             $stripetoken = $request->input('stripeToken');
             // dd($stripetoken);
 
-            $STRIPE_SECRET = "sk_test_51LsLglLjHdZtO1depJWbxUvEdhO8EsK7S43lPnDqQvsZVVveRoQ3HLL0sOxhVq6npfeev2nBzVte86K8y1jSYpvl00AhchuqfT";
+            // $STRIPE_SECRET = "sk_test_51LsLglLjHdZtO1depJWbxUvEdhO8EsK7S43lPnDqQvsZVVveRoQ3HLL0sOxhVq6npfeev2nBzVte86K8y1jSYpvl00AhchuqfT";
+            $STRIPE_SECRET = env('STRIPE_SECRET');
             Stripe::setApiKey($STRIPE_SECRET);
 
             \Stripe\Charge::create([
                 'amount' => ($total + 8) * 100,
-                'currency' => 'usd',
+                'currency' => 'myr',
                 'description' => "Thank you for purchasing with JumpStart",
                 'source' => $stripetoken,
                 'shipping' => [

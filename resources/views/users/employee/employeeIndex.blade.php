@@ -79,7 +79,7 @@ $total_orders = DB::table('orders')->count('id');
                     <div class="row d-flex align-items-center">
                       <div class="col-9">
                         <h3 class="f-w-300 d-flex align-items-center m-b-0"><i
-                            class="feather icon-arrow-up text-c-green f-30 m-r-10"></i> {{ $total_sales }}</h3>
+                            class="feather icon-arrow-up text-c-green f-30 m-r-10"></i> {{ number_format($total_sales, 2) }}</h3>
                       </div>
 
                       <div class="col-3 text-right">
